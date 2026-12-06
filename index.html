@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dong Wang (王东) · AI-for-CAE · GPU Physics Engines · Computational Fluid Dynamics</title>
+  <meta name="description" content="Dong Wang — PhD Candidate at CityU HK. AI-for-CAE Simulation Agents, Massive Multi-GPU MPI+CUDA/OpenCL CFD Solvers, Browser-Native WebGPU Physical AI Engines, and 10 Q1 Publications." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --navy: #0f3d5e;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --navy: #38bdf8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #1e293b;
+      --shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--navy); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #0284c7, #10b981); display: inline-block; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 5px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Container */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      background: radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 45%);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--navy);
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; letter-spacing: -0.025em;
+      line-height: 1.18; margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 1.06rem; color: var(--ink-soft); max-width: 820px; margin-bottom: 24px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .btn-primary {
+      background: var(--navy); color: #ffffff !important;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 7px; transition: transform 0.15s, opacity 0.15s;
+    }
+    [data-theme="dark"] .btn-primary { background: #0284c7; }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.93; text-decoration: none; }
+    .btn-secondary {
+      background: var(--surface); color: var(--ink) !important; border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 7px; transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent) !important; transform: translateY(-1px); text-decoration: none; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .kpi-val { font-size: 1.48rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .kpi-label { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 36px 0; }
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .sec-title { font-size: 1.38rem; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+    .sec-title::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--accent); display: inline-block; }
+    .sec-note { font-size: 0.88rem; color: var(--muted); }
+
+    /* Showcase Cards */
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pill {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: var(--accent-soft); color: var(--navy);
+    }
+    .card h3 { font-size: 1.1rem; font-weight: 750; margin-bottom: 8px; line-height: 1.35; }
+    .card p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 14px; }
+    .card ul { padding-left: 17px; margin-bottom: 16px; font-size: 0.87rem; color: var(--ink-soft); }
+    .card li { margin-bottom: 5px; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); }
+    .mini-btn {
+      font-size: 0.82rem; font-weight: 700; padding: 6px 12px; border-radius: 8px;
+      background: var(--navy); color: #fff !important; text-decoration: none !important;
+    }
+    [data-theme="dark"] .mini-btn { background: #0284c7; }
+    .mini-btn-outline {
+      font-size: 0.82rem; font-weight: 700; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); color: var(--ink) !important; text-decoration: none !important;
+    }
+    .mini-btn-outline:hover { border-color: var(--accent); color: var(--accent) !important; }
+
+    /* Benchmark Bar Section */
+    .bench-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .bench-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; align-items: center; }
+    @media (max-width: 820px) { .bench-grid { grid-template-columns: 1fr; } }
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { width: 100%; height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0f3d5e, #0284c7); }
+    .bench-highlights { display: flex; flex-direction: column; gap: 12px; }
+    .bench-stat {
+      background: var(--surface-alt); border-left: 3px solid var(--accent);
+      padding: 12px 14px; border-radius: 0 10px 10px 0;
+    }
+    .bench-stat strong { display: block; color: var(--navy); font-size: 0.96rem; margin-bottom: 2px; }
+    .bench-stat span { font-size: 0.85rem; color: var(--ink-soft); }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 14px; }
+    .tl-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .tl-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .tl-role { font-weight: 750; font-size: 1rem; color: var(--ink); }
+    .tl-date { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+    .tl-desc { font-size: 0.89rem; color: var(--ink-soft); }
+
+    /* Publications */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-soft); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    [data-theme="dark"] .filter-btn.active { background: #0284c7; border-color: #0284c7; }
+    .pub-list { display: flex; flex-direction: column; gap: 10px; }
+    .pub-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 14px 16px; font-size: 0.9rem; transition: border-color 0.2s;
+    }
+    .pub-item:hover { border-color: var(--accent); }
+    .pub-title { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .pub-authors { font-size: 0.85rem; color: var(--ink-soft); }
+    .pub-venue { font-size: 0.84rem; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .badge-first { background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.72rem; padding: 2px 7px; border-radius: 5px; }
+    .badge-top { background: var(--accent-soft); color: var(--navy); font-weight: 700; font-size: 0.72rem; padding: 2px 7px; border-radius: 5px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); margin-top: 28px; padding: 28px 0 40px;
+      font-size: 0.86rem; color: var(--muted); text-align: center;
+    }
+
+    /* Language visibility */
+    .lang-zh { display: none; }
+    body.zh .lang-en { display: none; }
+    body.zh .lang-zh { display: inline; }
+    body.zh div.lang-zh, body.zh p.lang-zh, body.zh ul.lang-zh { display: block; }
+    div.lang-en, p.lang-en, ul.lang-en { display: block; }
+    body.zh div.lang-en, body.zh p.lang-en, body.zh ul.lang-en { display: none; }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Dong Wang · 王东</span>
+      </div>
+      <div class="nav-links">
+        <a href="#systems"><span class="lang-en">Live Systems</span><span class="lang-zh">工程与演示</span></a>
+        <a href="#hpc"><span class="lang-en">GPU Benchmarks</span><span class="lang-zh">高性能基准</span></a>
+        <a href="#experience"><span class="lang-en">Experience</span><span class="lang-zh">科研与工业经历</span></a>
+        <a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">学术论文</span></a>
+      </div>
+      <div class="nav-controls">
+        <button class="btn-ghost" id="langToggle" onclick="toggleLang()">中文 / EN</button>
+        <button class="btn-ghost" id="themeToggle" onclick="toggleTheme()">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="lang-en">PhD Candidate @ CityU HK (Expected Mar 2027) · Open to AI / CAE Software / HPC Roles</span>
+        <span class="lang-zh">香港城市大学 机械工程博士（预计 2027.03 毕业）· 意向 AI / 工业软件 / HPC 研发</span>
+      </div>
+      <h1>
+        <span class="lang-en">Building AI-for-CAE Agents, Massive GPU Solvers &amp; Real-Time Physical AI Engines</span>
+        <span class="lang-zh">王东 — 打造 AI 仿真智能体、超大规模 GPU 求解器与实时物理 AI 引擎</span>
+      </h1>
+      <p class="hero-sub lang-en">
+        I bridge <strong>AI Systems</strong>, <strong>High-Performance GPU Software (MPI+CUDA / OpenCL / WebGPU)</strong>, and <strong>Multiphase Computational Physics</strong>. Former CFD Algorithm Engineer (Xi'an Shufeng) and ASML Project Researcher (TU/e), Principal Investigator of an NSFC Doctoral Grant, and author of 10 SCI Q1 publications including <em>Journal of Fluid Mechanics</em> and <em>Journal of Rheology</em>.
+      </p>
+      <p class="hero-sub lang-zh">
+        专注交叉融合<strong>AI 智能体系统</strong>、<strong>高性能 GPU 物理软件（MPI+CUDA / OpenCL / WebGPU）</strong>与<strong>多相流传热计算物理</strong>。曾任荷兰埃因霍温理工大学（ASML 联合项目）研究助理及西安数峰 CFD 算法工程师，主持国家自然科学基金博士生项目，发表 10 篇 SCI 一区论文（含 <em>JFM</em>、<em>Journal of Rheology</em> 等顶刊）。
+      </p>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="#systems">
+          <span class="lang-en">Explore Live WebGPU Demos ↓</span>
+          <span class="lang-zh">体验在线实时 WebGPU 引擎 ↓</span>
+        </a>
+        <a class="btn-secondary" href="https://github.com/dongwang22" target="_blank" rel="noopener">GitHub · dongwang22 ↗</a>
+        <a class="btn-secondary" href="mailto:dwang283-c@my.cityu.edu.hk">dwang283-c@my.cityu.edu.hk</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">32 × A800</div>
+          <div class="kpi-label">
+            <span class="lang-en">4-Node × 8-GPU MPI+CUDA Distributed Cluster Scaling</span>
+            <span class="lang-zh">4 节点 × 8 卡 A800 MPI+CUDA 超算分布式并行</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">680M Cells</div>
+          <div class="kpi-label">
+            <span class="lang-en">Single A100 80GB Capacity · 21M F1 Aero in 10 min (GTX 1660)</span>
+            <span class="lang-zh">单卡 A100 承载 6.8 亿网格 · GTX 1660 10 分钟跑通 F1 尾涡</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">10 Q1 Papers</div>
+          <div class="kpi-label">
+            <span class="lang-en">4 First-Author · JFM, JoR, PoF, AMM, CES &amp; APS Award</span>
+            <span class="lang-zh">4 篇第一作者 · 含 JFM / JoR / PoF · 获美国物理学会 APS 奖</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">3 Live Engines</div>
+          <div class="kpi-label">
+            <span class="lang-en">Browser WebGPU Physical AI, LBM-DEM &amp; CAE Simulation Agent</span>
+            <span class="lang-zh">浏览器端 WebGPU 具身物理、LBM-DEM 与 CFD 仿真智能体</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Section 1: Flagship Systems & Interactive Live Demos -->
+    <section id="systems">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="lang-en">Flagship AI, WebGPU &amp; Physics Software Systems</span>
+          <span class="lang-zh">核心工程、开源 WebGPU 引擎与 AI 智能体系统</span>
+        </h2>
+        <span class="sec-note">
+          <span class="lang-en">Click to run real-time GPU physics directly in Chrome / Edge</span>
+          <span class="lang-zh">支持在 Chrome / Edge 桌面浏览器中直接实时运行三维 GPU 仿真</span>
+        </span>
+      </div>
+
+      <div class="cards-3">
+        <!-- Card 1: AquaEmbodied-WebGPU -->
+        <article class="card">
+          <div>
+            <div class="pill-row">
+              <span class="pill">Physical AI</span>
+              <span class="pill">WebGPU / WGSL</span>
+              <span class="pill">Zero-Dep TS</span>
+            </div>
+            <h3>AquaEmbodied-WebGPU · Robot–Fluid Interaction Engine</h3>
+            <p class="lang-en">
+              Browser-native WebGPU physics platform for embodied robotics in water, deep-sea, and reduced-gravity environments. Zero runtime npm dependencies, zero backend, and zero CPU readback.
+            </p>
+            <p class="lang-zh">
+              面向水下、深海及微重力具身智能的浏览器端原生 WebGPU 物理引擎。零运行时依赖纯 TypeScript + WGSL 架构，全流程驻留端侧 GPU（零 CPU 回读、无后端）。
+            </p>
+            <ul class="lang-en">
+              <li>FP32 D3Q19 LBM + VOF free-surface + Smagorinsky–Lilly LES</li>
+              <li>Articulated capsule humanoid robot (6 choreographed routines) via moving bounce-back</li>
+              <li>Real-time GPU ray-marched 3D volume &amp; robot rendering</li>
+            </ul>
+            <ul class="lang-zh">
+              <li>耦合 FP32 D3Q19 LBM + VOF 自由液面 + Smagorinsky–Lilly LES 湍流模型</li>
+              <li>铰接式人形机器人 6 套编排动作与移动无滑移边界双向浪花交互</li>
+              <li>内置 GPU 光线步进（Ray-Marching）实时三维体渲染</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="mini-btn" href="https://bot-in-water.960921332.xyz/" target="_blank" rel="noopener">Launch Live Demo ↗</a>
+            <a class="mini-btn-outline" href="https://github.com/dongwang22/AquaEmbodied-WebGPU" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 2: LBM-VOF-DEM -->
+        <article class="card">
+          <div>
+            <div class="pill-row">
+              <span class="pill">LBM–VOF–DEM</span>
+              <span class="pill">WebGPU Compute</span>
+              <span class="pill">Up to 9.2M Cells</span>
+            </div>
+            <h3>LBM-VOF-DEM · Real-Time 3D Multiphase &amp; Particle Engine</h3>
+            <p class="lang-en">
+              Interactive 3D River-to-Lake free-surface flow coupled two-way with 6-DOF rotating DEM solid particles running natively on WebGPU compute shaders.
+            </p>
+            <p class="lang-zh">
+              基于 WebGPU Compute Shader 的浏览器端实时三维自由液面流动与 6-DOF 离散颗粒双向耦合仿真引擎，交互式调节网格分辨率、黏度、表面张力与颗粒密度。
+            </p>
+            <ul class="lang-en">
+              <li>Full 6-DOF particle translation, quaternion rotation, sliding &amp; rolling friction</li>
+              <li>Free-surface wetting, surface tension, and capillary torque exchange</li>
+              <li>Scales up to <strong>512 × 160 × 112 (~9.2M cells)</strong> in browser</li>
+            </ul>
+            <ul class="lang-zh">
+              <li>完整 6-DOF 颗粒平动/转动、法向碰撞、滑动摩擦、滚动阻力与毛细力矩</li>
+              <li>支持自由液面表面张力、接触角润湿与流固双向动量交换</li>
+              <li>浏览器端最高支持 <strong>512 × 160 × 112（约 920 万网格）</strong> 实时运行</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="mini-btn" href="https://lbm-dem.960921332.xyz/" target="_blank" rel="noopener">Launch Live Demo ↗</a>
+            <a class="mini-btn-outline" href="https://github.com/dongwang22/LBM-VOF-DEM" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 3: CFD Simulation Agent -->
+        <article class="card">
+          <div>
+            <div class="pill-row">
+              <span class="pill">AI for CAE Agent</span>
+              <span class="pill">Domain RAG</span>
+              <span class="pill">Execution Harness</span>
+            </div>
+            <h3>CFD &amp; Heat Transfer AI Simulation Agent Platform</h3>
+            <p class="lang-en">
+              End-to-end engineering AI agent workspace connecting a curated multiphase/thermal knowledge base with 3D LBM/OpenCL codebase grounding and controlled solver execution.
+            </p>
+            <p class="lang-zh">
+              独立架构全栈落地的流动传热智能体仿真工作台，打通多相流传热领域知识库、三维 LBM/OpenCL 源码解析、工况代码生成与受控本机节点闭环求解。
+            </p>
+            <ul class="lang-en">
+              <li><strong>29-Project RAG</strong> (8 domain modules + 24 validation benchmarks: Maxwell, Laplace, D² law, CHF)</li>
+              <li>On-demand 3D <code>D3Q19</code>/RK4 codebase grounding &amp; non-invasive spec-to-code synthesis</li>
+              <li><strong>23-parameter lattice-unit physics guardrails</strong> + outbound-pull compute node &amp; VTK loop</li>
+            </ul>
+            <ul class="lang-zh">
+              <li><strong>29 项目领域知识库</strong>（8 大专题 + 24 经典验证算例），严格隔离可执行模板边界防幻觉</li>
+              <li>按需解析三维 <code>D3Q19</code>/RK4 求解源码，自动评估可行性并生成可编译工况代码包</li>
+              <li><strong>23 项无量纲参数物理护栏</strong> + Pull 拉取式计算节点受控运行与 VTK 自动回传</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <!-- Optional: uncomment below if you wish to make the agent platform link public on your homepage -->
+            <!-- <a class="mini-btn" href="https://cfdheatcenter.960921332.xyz/" target="_blank" rel="noopener">Open Workspace ↗</a> -->
+            <span class="mini-btn-outline" style="cursor:default; opacity:0.85;">
+              <span class="lang-en">Private Engineering Demo · Available on Interview</span>
+              <span class="lang-zh">工业级内部演示系统 · 面试可现场演示</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: HPC & Industrial GPU Solver Benchmarks -->
+    <section id="hpc">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="lang-en">Massive Multi-GPU &amp; Cross-Hardware CFD Solver Benchmarks</span>
+          <span class="lang-zh">超大规模多 GPU 分布式与跨硬件异构求解器性能基准</span>
+        </h2>
+        <span class="sec-note">MPI + CUDA (32× A800) &amp; Portable OpenCL LBM Architecture</span>
+      </div>
+
+      <div class="bench-box">
+        <div class="bench-grid">
+          <div>
+            <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px; font-weight:600;">
+              <span class="lang-en">Single-GPU Maximum 3D Grid Capacity (Million Cells, Extreme Memory Compression)</span>
+              <span class="lang-zh">单卡极限承载三维网格规模实测（单位：百万网格，极致显存压缩优化）</span>
+            </p>
+            <div class="bar-row">
+              <div class="bar-meta"><span>NVIDIA A100 PCIe (80 GB · 2000 GB/s)</span><span>680M Cells</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>AMD Instinct MI210 (64 GB · 1638 GB/s)</span><span>544M Cells</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>NVIDIA A100 PCIe (40 GB · 1555 GB/s)</span><span>340M Cells</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>NVIDIA RTX 4090 (24 GB · 1008 GB/s)</span><span>224M Cells</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:33%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Apple M1 Pro GPU (16C · 16 GB Unified)</span><span>93.5M Cells</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:15%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>NVIDIA GTX 1660 (6 GB · $100 Consumer GPU)</span><span>51M Cells</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:9%;"></div></div>
+            </div>
+          </div>
+
+          <div class="bench-highlights">
+            <div class="bench-stat">
+              <strong>4-Node × 8-GPU NVIDIA A800 (32-GPU) MPI + CUDA</strong>
+              <span class="lang-en">Distributed multi-node domain decomposition, Halo communication tuning, and memory layout optimization for large-scale 3D multiphase &amp; phase-change CFD.</span>
+              <span class="lang-zh">实战 32 卡 A800 集群 MPI+CUDA 域分解分布式并行，攻克跨节点显存与通信瓶颈，稳定运行超大规模三维多相与相变传热算例。</span>
+            </div>
+            <div class="bench-stat">
+              <strong>21M-Cell 3D F1 Car Wake in 10 Minutes (GTX 1660 6GB)</strong>
+              <span class="lang-en">Full 700 × 300 × 100 external aerodynamic vortex shedding (Q-criterion) solved on a $100 desktop GPU via OpenCL heterogeneous acceleration.</span>
+              <span class="lang-zh">仅用单张百美元消费级 GTX 1660 (6GB) 显卡，10 分钟完成 700×300×100（2,100 万网格）F1 赛车全三维尾涡绕流模拟。</span>
+            </div>
+            <div class="bench-stat">
+              <strong>100–1,000× Total Cost Reduction · 10–20× Faster Pre-Processing</strong>
+              <span class="lang-en">Automated voxel/immersed-boundary pre-processing + desktop GPU performance matching legacy industrial HPC clusters across Intel, Apple, NVIDIA, and AMD hardware.</span>
+              <span class="lang-zh">自动化前处理降低周期成本 10–20 倍，全硬件跨平台（Intel / Apple / NVIDIA / AMD）异构加速使综合算力成本较传统超算降低 100–1000 倍。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Experience & Funded Projects -->
+    <section id="experience">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="lang-en">Research, Industrial Experience &amp; Grants</span>
+          <span class="lang-zh">科研与工业研发经历及代表性资助项目</span>
+        </h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-top">
+            <span class="tl-role">City University of Hong Kong · PhD Candidate in Mechanical Engineering (GPA 3.42/4.00)</span>
+            <span class="tl-date">Sep 2023 – Mar 2027 (Expected)</span>
+          </div>
+          <div class="tl-desc lang-en">
+            <strong>NSFC Doctoral Student Grant (Principal Investigator, RMB 300K):</strong> Multiscale boiling heat transfer in viscoelastic nanofluids for data-center cooling; Agent-assisted multi-GPU scheduling &amp; log diagnostics.<br/>
+            <strong>HK RGC ECS Turbine Blade Optimization (HKD 640K):</strong> Autonomous <strong>CAD–CAE iterative optimization loop</strong> integrating parametric 3D geometry, automated meshing, conjugate CFD solving, and failure detection.
+          </div>
+          <div class="tl-desc lang-zh">
+            <strong>国自然博士生项目（主持，30 万元）：</strong>面向数据中心散热研究黏弹性纳米流体强化沸腾机理，融合 Agent 管线与多 GPU 集群实现自动调度与日志诊断。<br/>
+            <strong>香港 RGC ECS 全冷却涡轮叶片项目（64 万港元）：</strong>打通参数化三维 CAD—自动网格—CFD 气热耦合—寻优的 <strong>CAD–CAE 自主迭代闭环</strong>。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-top">
+            <span class="tl-role">Eindhoven University of Technology (TU/e) · Research Assistant (ASML Joint Program, EUR 1.2M)</span>
+            <span class="tl-date">Mar 2023 – Sep 2023 · Eindhoven, NL</span>
+          </div>
+          <div class="tl-desc lang-en">
+            Modeled extreme EUV laser–tin droplet impact and phase-change multiphysics under strict industrial lithography specifications; resolved high-density-ratio numerical oscillations and validated cross-regime physical credibility against experiments.
+          </div>
+          <div class="tl-desc lang-zh">
+            面向光刻机严苛工业 Spec 建立极紫外光–锡液滴冲击相变耦合模型，解决极端密度比/界面大变形数值发散，完成跨工况泛化与高保真实验对标。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-top">
+            <span class="tl-role">Xi'an Shufeng Information &amp; Technology Co., Ltd. · CFD Algorithm Engineer</span>
+            <span class="tl-date">Jun 2022 – Feb 2023 · Xi'an, China</span>
+          </div>
+          <div class="tl-desc lang-en">
+            Developed core modules of an industrial OpenCL/LBM multiphysics solver, scripted pre/post-processing interfaces, failure diagnosis routines, and standardized industrial benchmark suites (F1 aerodynamics &amp; high-viscosity semiconductor dispensing, RMB 2.62M).
+          </div>
+          <div class="tl-desc lang-zh">
+            研发工业级 LBM/OpenCL 多物理场商业软件核心模块、自动化脚本接口、发散排错工具与标准工业算例验收体系，深度参与半导体封装点胶（262 万元）等重大横向项目。
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-top">
+            <span class="tl-role">Xi'an Jiaotong University (M.Eng., Top 20%) · Univ. of North Dakota (CSC Exchange, GPA 4.0) · China Univ. of Petroleum (B.Eng., Top 10%)</span>
+            <span class="tl-date">2015 – 2022</span>
+          </div>
+          <div class="tl-desc lang-en">
+            Honored with CityU Outstanding Academic Performance Award (2026), <strong>APS Annual Outstanding Student Award (2025)</strong>, XJTU First-Class Academic Scholarship ×2, and CSC National Exchange Scholarship.
+          </div>
+          <div class="tl-desc lang-zh">
+            获香港城市大学 Outstanding Academic Performance Award（2026）、<strong>美国物理学会（APS）年度优秀研究生奖（2025）</strong>、西安交大学习优秀特等奖学金 ×2 及国家留学基金委 CSC 奖学金。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Publications (All 10 Q1 Papers) -->
+    <section id="publications">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="lang-en">Publications (10 SCI Q1 Journal Papers · 4 First-Author)</span>
+          <span class="lang-zh">学术论文发表（共 10 篇 SCI 一区 Q1，其中第一作者 4 篇）</span>
+        </h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPubs('all', this)">All (10)</button>
+        <button class="filter-btn" onclick="filterPubs('first', this)">First Author (4)</button>
+        <button class="filter-btn" onclick="filterPubs('multiphase', this)">Multiphase &amp; Rheology (7)</button>
+        <button class="filter-btn" onclick="filterPubs('thermal', this)">Heat Transfer &amp; Turbine (3)</button>
+      </div>
+
+      <div class="pub-list" id="pubList">
+        <div class="pub-item" data-tags="first multiphase">
+          <div class="pub-title">[1] Electrohydrodynamic generation of high-viscosity microdroplets: A lattice Boltzmann study</div>
+          <div class="pub-authors"><strong>Dong Wang</strong>, Siyuan Yang, Jinggang Zhang, Zhiying Chang, Penghao Duan</div>
+          <div class="pub-venue">
+            <em>Physics of Fluids</em>, 38, 052104 (2026)
+            <span class="badge-first">First Author</span>
+            <span class="badge-top">SCI Q1</span>
+            <a href="https://doi.org/10.1063/5.0332854" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="first multiphase">
+          <div class="pub-title">[2] A central-moment lattice Boltzmann study of bubble interaction and coalescence in shear-thinning viscoelastic fluid</div>
+          <div class="pub-authors"><strong>Dong Wang</strong>, Hongzhi Cheng, Jinggang Zhang, Penghao Duan</div>
+          <div class="pub-venue">
+            <em>Applied Mathematical Modelling</em>, 149, 116302 (2026)
+            <span class="badge-first">First Author</span>
+            <span class="badge-top">SCI Q1 · TOP</span>
+            <a href="https://doi.org/10.1016/j.apm.2025.116302" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="first thermal">
+          <div class="pub-title">[3] Numerical study of Leidenfrost effect suppression on structured thermal pillars using a lattice Boltzmann method</div>
+          <div class="pub-authors"><strong>Dong Wang</strong>, Penghao Duan</div>
+          <div class="pub-venue">
+            <em>Engineering Applications of Computational Fluid Mechanics</em>, 19(1), 2499251 (2025)
+            <span class="badge-first">First Author</span>
+            <span class="badge-top">SCI Q1 · TOP</span>
+            <a href="https://doi.org/10.1080/19942060.2025.2499251" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="first multiphase">
+          <div class="pub-title">[4] Droplet deformation and breakup in shear-thinning viscoelastic fluid under simple shear flow</div>
+          <div class="pub-authors"><strong>Dong Wang</strong>, Ningning Wang, Haihu Liu</div>
+          <div class="pub-venue">
+            <em>Journal of Rheology</em>, 66, 585 (2022)
+            <span class="badge-first">First Author</span>
+            <span class="badge-top">Flagship Q1 · TOP</span>
+            <a href="https://doi.org/10.1122/8.0000382" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="multiphase">
+          <div class="pub-title">[5] Modelling surfactant effects on the onset of spontaneous droplet breakup in both regular and irregular T-junction microchannels</div>
+          <div class="pub-authors">Jinggang Zhang, Haihu Liu, <strong>Dong Wang</strong>, Haihang Cui, Li Chen</div>
+          <div class="pub-venue">
+            <em>Journal of Fluid Mechanics</em>, 1027, A45 (2026)
+            <span class="badge-top">Flagship JFM · Q1 TOP</span>
+            <a href="https://doi.org/10.1017/jfm.2025.11098" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="multiphase">
+          <div class="pub-title">[6] Deformation and breakup of a Newtonian droplet in viscoelastic matrix subject to oscillatory shear flow</div>
+          <div class="pub-authors">Ningning Wang, <strong>Dong Wang</strong>, Yifan Zhang, Bei Wei, Haihu Liu</div>
+          <div class="pub-venue">
+            <em>Chemical Engineering Science</em>, 323, 123100 (2026)
+            <span class="badge-top">SCI Q1 · TOP</span>
+            <a href="https://doi.org/10.1016/j.ces.2025.123100" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="thermal">
+          <div class="pub-title">[7] Effects of rotor squealer tip with non-uniform heights on heat transfer characteristic and flow structure of turbine stage</div>
+          <div class="pub-authors">Hongzhi Cheng, Haoqian Liang, <strong>Dong Wang</strong>, Shuyu Zhou, Quanyong Xu, Zihao Zhu, Penghao Duan</div>
+          <div class="pub-venue">
+            <em>Physics of Fluids</em>, 36, 116130 (2024)
+            <span class="badge-top">SCI Q1</span>
+            <a href="https://doi.org/10.1063/5.0234294" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="thermal multiphase">
+          <div class="pub-title">[8] Numerical study of droplets impacting on flat and cone-arrayed surfaces</div>
+          <div class="pub-authors">Jinggang Zhang, Wei Zhao, Haihu Liu, <strong>Dong Wang</strong>, Haihang Cui, Li Chen</div>
+          <div class="pub-venue">
+            <em>International Communications in Heat and Mass Transfer</em>, 163, 108729 (2025)
+            <span class="badge-top">SCI Q1 · TOP</span>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="multiphase">
+          <div class="pub-title">[9] Deformation and breakup behaviors of a Giesekus viscoelastic droplet in Newtonian shear flow</div>
+          <div class="pub-authors">Ningning Wang, Wanglai Ni, <strong>Dong Wang</strong>, Haihu Liu</div>
+          <div class="pub-venue">
+            <em>Computers &amp; Fluids</em>, 263, 105970 (2023)
+            <span class="badge-top">SCI Q1</span>
+          </div>
+        </div>
+
+        <div class="pub-item" data-tags="multiphase">
+          <div class="pub-title">[10] Optimizing lubrication in step slider bearings: The role of oiliness additives on film formation and friction reduction</div>
+          <div class="pub-authors">Zhaogang Jing, Haoyu Dong, Wei Jin, Feng Guo, Mitjan Kalin, Ziying Li, <strong>Dong Wang</strong>, Chao Ju</div>
+          <div class="pub-venue">
+            <em>Tribology International</em>, 222, 112134 (2026)
+            <span class="badge-top">SCI Q1 · TOP</span>
+            <a href="https://doi.org/10.1016/j.triboint.2026.112134" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Dong Wang (王东)</strong> · Department of Mechanical Engineering, City University of Hong Kong<br/>
+        <a href="mailto:dwang283-c@my.cityu.edu.hk">dwang283-c@my.cityu.edu.hk</a> ·
+        <a href="https://github.com/dongwang22" target="_blank" rel="noopener">github.com/dongwang22</a> ·
+        +852 55130167 / +86 17866624502
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleLang() {
+      document.body.classList.toggle('zh');
+      localStorage.setItem('dw_lang', document.body.classList.contains('zh') ? 'zh' : 'en');
+    }
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeToggle').textContent = isDark ? '☾ Dark' : '☀ Light';
+      localStorage.setItem('dw_theme', isDark ? 'light' : 'dark');
+    }
+    function filterPubs(tag, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.pub-item').forEach(item => {
+        const tags = item.getAttribute('data-tags') || '';
+        item.style.display = (tag === 'all' || tags.includes(tag)) ? 'block' : 'none';
+      });
+    }
+    (function init() {
+      if (localStorage.getItem('dw_lang') === 'zh') document.body.classList.add('zh');
+      if (localStorage.getItem('dw_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeToggle').textContent = '☀ Light';
+      }
+    })();
+  </script>
+</body>
+</html>
