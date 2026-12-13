@@ -129,7 +129,9 @@
     .sec-note { font-size: 0.88rem; color: var(--muted); }
 
     /* Showcase Cards */
-    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .system-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 720px) { .system-cards { grid-template-columns: minmax(0, 1fr); } }
+    #webgpu-arm-fluid-sim { scroll-margin-top: 90px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
@@ -297,8 +299,8 @@
         <div class="kpi-card">
           <div class="kpi-val">3 Live Engines</div>
           <div class="kpi-label">
-            <span class="lang-en">Browser WebGPU Physical AI, LBM-DEM &amp; CAE Simulation Agent</span>
-            <span class="lang-zh">浏览器端 WebGPU 具身物理、LBM-DEM 与 CFD 仿真智能体</span>
+            <span class="lang-en">WebGPU robot–fluid interaction, underwater grasping &amp; LBM–DEM</span>
+            <span class="lang-zh">WebGPU 机械臂与水流交互、水下抓取及 LBM–DEM 多相流</span>
           </div>
         </div>
       </div>
@@ -320,7 +322,7 @@
         </span>
       </div>
 
-      <div class="cards-3">
+      <div class="system-cards">
         <!-- Card 1: AquaEmbodied-WebGPU -->
         <article class="card">
           <div>
@@ -353,7 +355,42 @@
           </div>
         </article>
 
-        <!-- Card 2: LBM-VOF-DEM -->
+        <!-- Card 2: WebGPU Arm Fluid Sim -->
+        <article class="card" id="webgpu-arm-fluid-sim">
+          <div>
+            <div class="pill-row">
+              <span class="pill">WebGPU / WGSL</span>
+              <span class="pill">3D VOF-LBM</span>
+              <span class="pill">DEM</span>
+            </div>
+            <h3>
+              <span class="lang-en">WebGPU Arm Fluid Sim · Underwater Grasping</span>
+              <span class="lang-zh">WebGPU Arm Fluid Sim · 水下抓取仿真</span>
+            </h3>
+            <p class="lang-en">
+              Guide a seven-axis Panda arm with a three-finger gripper to lift a ball out of the water. Watch the surface ripple as the fingers move through it.
+            </p>
+            <p class="lang-zh">
+              操控配有三指夹爪的 7 轴 Panda 机械臂，试着把小球从水里捞出来，观察夹爪出入水面时激起的涟漪。
+            </p>
+            <ul class="lang-en">
+              <li>3D VOF-LBM tracks the free surface. DEM models particle contacts and friction.</li>
+              <li>Select “单颗大红球” (one large red ball). Aim with the mouse and press S to lower the gripper.</li>
+              <li>When “可抓取” appears, hold Space to grip the ball and press W to lift it.</li>
+            </ul>
+            <ul class="lang-zh">
+              <li>3D VOF-LBM 追踪自由液面，DEM 模拟颗粒接触与摩擦。</li>
+              <li>选择「单颗大红球」，用鼠标瞄准球心，按 S 降下夹爪。</li>
+              <li>出现「可抓取」提示后，按住空格键夹紧小球，再按 W 提起。</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="mini-btn" href="https://dongwang22.github.io/webgpu-arm-fluid-sim/" target="_blank" rel="noopener"><span class="lang-en">Launch Live Demo ↗</span><span class="lang-zh">在线体验 ↗</span></a>
+            <a class="mini-btn-outline" href="https://github.com/dongwang22/webgpu-arm-fluid-sim" target="_blank" rel="noopener"><span class="lang-en">GitHub Repo ↗</span><span class="lang-zh">GitHub 仓库 ↗</span></a>
+          </div>
+        </article>
+
+        <!-- Card 3: LBM-VOF-DEM -->
         <article class="card">
           <div>
             <div class="pill-row">
@@ -385,7 +422,7 @@
           </div>
         </article>
 
-        <!-- Card 3: CFD Simulation Agent -->
+        <!-- Card 4: CFD Simulation Agent -->
         <article class="card">
           <div>
             <div class="pill-row">
