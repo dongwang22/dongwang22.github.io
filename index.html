@@ -130,8 +130,9 @@
 
     /* Showcase Cards */
     .system-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card-full { grid-column: 1 / -1; }
     @media (max-width: 720px) { .system-cards { grid-template-columns: minmax(0, 1fr); } }
-    #webgpu-arm-fluid-sim { scroll-margin-top: 90px; }
+    #webgpu-arm-fluid-sim, #di-lbm-laser-welding { scroll-margin-top: 90px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
@@ -297,10 +298,10 @@
           </div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">3 Live Engines</div>
+          <div class="kpi-val">4 Live Engines</div>
           <div class="kpi-label">
-            <span class="lang-en">WebGPU robot–fluid interaction, underwater grasping &amp; LBM–DEM</span>
-            <span class="lang-zh">WebGPU 机械臂与水流交互、水下抓取及 LBM–DEM 多相流</span>
+            <span class="lang-en">WebGPU laser slag-sphere melting, robot–fluid, underwater grasping &amp; LBM–DEM</span>
+            <span class="lang-zh">WebGPU 激光熔渣球熔凝、机械臂水流交互、水下抓取及 LBM–DEM</span>
           </div>
         </div>
       </div>
@@ -323,7 +324,42 @@
       </div>
 
       <div class="system-cards">
-        <!-- Card 1: AquaEmbodied-WebGPU -->
+        <!-- Card 1: DI-LBM Laser Slag-Sphere Melting & Solidification (WebGPU) -->
+        <article class="card" id="di-lbm-laser-welding">
+          <div>
+            <div class="pill-row">
+              <span class="pill">WebGPU / WGSL</span>
+              <span class="pill">3D DI-LBM + CHT</span>
+              <span class="pill">Laser Phase-Change</span>
+            </div>
+            <h3>
+              <span class="lang-en">DI-LBM Laser Welding · 3D Slag-Sphere Melting &amp; Solidification</span>
+              <span class="lang-zh">DI-LBM 激光焊接 · 三维熔渣球熔化、聚球与凝固仿真</span>
+            </h3>
+            <p class="lang-en">
+              Interactive browser-native 3D diffuse-interface LBM multiphysics engine for laser melting, capillary coalescence, wettability-controlled slag balling, and conjugate solidification of packed spherical particles.
+            </p>
+            <p class="lang-zh">
+              浏览器端实时三维弥散界面 LBM 多物理场激光焊接交互引擎，耦合三维高斯激光射线追踪、颗粒熔化毛细融合、接触角调控熔渣球化与气-液-固共轭冷却凝固。
+            </p>
+            <ul class="lang-en">
+              <li>Hold &amp; drag left mouse button to fire a multi-bounce 3D Gaussian laser beam; release to watch cooling &amp; full solidification</li>
+              <li>FP16/FP32 D3Q19 LBM + Carman–Kozeny mushy lock + Conservative Allen–Cahn + harmonic-mean conjugate heat transfer</li>
+              <li>Real-time Brackbill triple-line contact angle tuning (45° wetting spreading ↔ 140° non-wetting slag balling) &amp; 3D cutaway</li>
+            </ul>
+            <ul class="lang-zh">
+              <li>按住/拖动鼠标左键实时发射三维多次反射高斯激光束熔化球床，松开左键自动进入共轭散热与完全凝固</li>
+              <li>耦合 FP16/FP32 D3Q19 LBM、糊状区 Carman–Kozeny 固相锁定、保守型 Allen–Cahn 相场与调和平均热导率共轭传热</li>
+              <li>支持实时调节 Brackbill 三相接触角（45° 润湿铺展 ↔ 140° 熔渣不润湿聚球）与三维金相剖切观察</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="mini-btn" href="https://weilding.960921332.xyz/" target="_blank" rel="noopener"><span class="lang-en">Launch Live Demo ↗</span><span class="lang-zh">在线体验 ↗</span></a>
+            <a class="mini-btn-outline" href="https://github.com/dongwang22" target="_blank" rel="noopener"><span class="lang-en">GitHub Profile ↗</span><span class="lang-zh">GitHub 主页 ↗</span></a>
+          </div>
+        </article>
+
+        <!-- Card 2: AquaEmbodied-WebGPU -->
         <article class="card">
           <div>
             <div class="pill-row">
@@ -422,8 +458,8 @@
           </div>
         </article>
 
-        <!-- Card 4: CFD Simulation Agent -->
-        <article class="card">
+        <!-- Card 5: CFD Simulation Agent -->
+        <article class="card card-full">
           <div>
             <div class="pill-row">
               <span class="pill">AI for CAE Agent</span>
